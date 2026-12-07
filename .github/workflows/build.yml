@@ -17,9 +17,12 @@ jobs:
         with:
           gradle-version: 8.2
       - name: Build
-        working-directory: project
-        run: gradle assembleDebug --no-daemon
+        run: |
+          s=$(find project -name settings.gradle.kts | head -1)
+          echo "Found project at: $s"
+          cd "$(dirname "$s")"
+          gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: NovaAssistant-apk
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/app-debug.apk
